@@ -18,7 +18,7 @@ $GLOBALS['egw_setup']->add_acl('example', 'run', $defaultgroup);
 // someone to own the demo data.  Fall back to the Default group if there is not.
 $owner = $GLOBALS['egw_setup']->db->select($GLOBALS['egw_setup']->accounts_table, 'account_id', array(
 	'account_type' => 'u',
-	"account_lid != 'anonymous'",
+	Api\Db\SqlFragment::raw("account_lid != 'anonymous'"),
 ), __LINE__, __FILE__, false, 'ORDER BY account_id ASC', false, 1)->fetchColumn();
 if (empty($owner))
 {
